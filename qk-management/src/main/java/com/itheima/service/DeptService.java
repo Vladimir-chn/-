@@ -1,6 +1,7 @@
 package com.itheima.service;
 
 import com.itheima.entity.Dept;
+import com.itheima.entity.PageResult;
 
 import java.util.List;
 
@@ -11,6 +12,8 @@ public interface DeptService {
     Dept findById(Integer id);
 
     List<Dept> list();
+
+    PageResult<Dept> findByDTO(String name, Integer status, Integer page, Integer pageSize);
 }
 
 

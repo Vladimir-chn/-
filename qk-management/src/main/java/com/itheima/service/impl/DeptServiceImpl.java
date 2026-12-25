@@ -1,6 +1,7 @@
 package com.itheima.service.impl;
 
 import com.itheima.entity.Dept;
+import com.itheima.entity.PageResult;
 import com.itheima.mapper.DeptMapper;
 import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,5 +56,16 @@ public class DeptServiceImpl implements DeptService {
         // 直接调用Mapper
         List<Dept> depts=deptMapper.findAll();
         return depts;
+    }
+
+    @Override
+    public PageResult<Dept> findByDTO(String name, Integer status, Integer page, Integer pageSize) {
+        // total = 统计总共有多少个符合条件的数据
+        // rows = 分页查询,获取当前page页的数据
+        // 将上面两个数据封装成PageResult 对象
+        // 返回PageResult对象
+
+
+        return null;
     }
 }

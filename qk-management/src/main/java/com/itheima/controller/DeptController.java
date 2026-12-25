@@ -1,5 +1,6 @@
 package com.itheima.controller;
 import com.itheima.entity.Dept;
+import com.itheima.entity.PageResult;
 import com.itheima.entity.Result;
 import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,10 +58,23 @@ public class DeptController {
     public Result findall(){
         System.out.println("接收到了前端的请求,查询所有可用的部门");
         List<Dept> depts=deptService.list();
-
         return Result.success(depts);
     }
 
+    // 分页查询
+    @GetMapping("/depts")
+    public Result findByDTO(String name,Integer status,Integer page,Integer pageSize){
+        System.out.println("接收到了前端的请求,分页查询");
+        System.out.println("name = "+name);
+        System.out.println("status = "+status);
+        System.out.println("page = "+page);
+        System.out.println("pageSize = "+pageSize);
+
+        // 调用Service
+        // 返回?
+        PageResult<Dept> pageResult=deptService.findByDTO(name,status,page,pageSize);
+        return Result.success(pageResult);
+    }
 
 
 
