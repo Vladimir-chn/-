@@ -1,5 +1,7 @@
 package com.itheima.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.itheima.entity.Dept;
 import com.itheima.entity.PageResult;
 import com.itheima.mapper.DeptMapper;
@@ -60,15 +62,32 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public PageResult<Dept> findByDTO(String name, Integer status, Integer page, Integer pageSize) {
-        // total = 统计总共有多少个符合条件的数据
-        long total=deptMapper.selectCount(name,status);
-        // rows = 分页查询,获取当前page页的数据
-        Integer offSet = (page - 1) * pageSize;
-        List<Dept> rows=deptMapper.findByPage(name,status,offSet,pageSize);
-        // 将上面两个数据封装成PageResult 对象
-        PageResult<Dept> pageResult=new PageResult<>();
+//        // total = 统计总共有多少个符合条件的数据
+//        long total=deptMapper.selectCount(name,status);
+//        // rows = 分页查询,获取当前page页的数据
+//        Integer offSet = (page - 1) * pageSize;
+//        List<Dept> rows=deptMapper.findByPage(name,status,offSet,pageSize);
+//        // 将上面两个数据封装成PageResult 对象
+//        PageResult<Dept> pageResult=new PageResult<>();
+//        pageResult.setTotal(total);
+//        pageResult.setRows(rows);
+
+
+        // 使用分页插件
+        // 开启分页
+        PageHelper.startPage(page, pageSize);
+        // 正常查询，不要考虑分页的事情
+        List<Dept> depts = deptMapper.page(name,status);
+        // 对depts强制类型转换
+        Page<Dept> pageInfo = (Page<Dept>) depts;
+        // 获取总条数
+        long total = pageInfo.getTotal();
+        // 获取本页数据
+        List<Dept> result = pageInfo.getResult();
+        // 封装到PageResult
+        PageResult<Dept> pageResult = new PageResult<>();
         pageResult.setTotal(total);
-        pageResult.setRows(rows);
+        pageResult.setRows(result);
         // 返回PageResult对象
         return pageResult;
     }
