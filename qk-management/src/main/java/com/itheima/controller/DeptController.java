@@ -5,6 +5,8 @@ import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 
 public class DeptController {
@@ -49,4 +51,17 @@ public class DeptController {
         Dept dept=deptService.findById(id);
         return Result.success(dept);
     }
+
+    //查询所有可用的部门(用户管理用的)
+    @GetMapping("/depts/list")
+    public Result findall(){
+        System.out.println("接收到了前端的请求,查询所有可用的部门");
+        List<Dept> depts=deptService.list();
+
+        return Result.success(depts);
+    }
+
+
+
+
 }

@@ -6,6 +6,7 @@ import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.List;
 
 // 注解	        所属层	作用
 // @Controller	控制层	接收前端请求
@@ -46,5 +47,13 @@ public class DeptServiceImpl implements DeptService {
         // 直接调用Mapper查询
         Dept dept=deptMapper.findById(id);
         return dept;
+
+    }
+
+    @Override
+    public List<Dept> list() {
+        // 直接调用Mapper
+        List<Dept> depts=deptMapper.findAll();
+        return depts;
     }
 }

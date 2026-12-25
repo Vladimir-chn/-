@@ -3,6 +3,8 @@ package com.itheima.mapper;
 import com.itheima.entity.Dept;
 import org.apache.ibatis.annotations.*;
 
+import java.util.List;
+
 // 为什么 mapper文件要用接口
 // 因为MyBatis 会通过动态代理，自动帮你实现 Mapper 接口中的方法，所以我们不需要自己写实现类。
 // 我写的其实是 数据库操作的声明，也就是告诉 MyBatis：我要执行什么 SQL，以及执行后返回什么数据。
@@ -26,4 +28,8 @@ public interface DeptMapper {
 
     @Select("select * from t_dept where id=#{id}")
     Dept findById(Integer id);
+
+//    查询所有可用的部门
+    @Select("select * from t_dept where status=1")
+    List<Dept> findAll();
 }
