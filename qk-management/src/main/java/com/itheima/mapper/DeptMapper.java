@@ -40,6 +40,6 @@ public interface DeptMapper {
     @Select("select * from t_dept where name like concat('%',#{name},'%') and status=#{status} limit #{offset},#{pageSize}")
     List<Dept> findByPage(String name, Integer status, Integer offset, Integer pageSize);
 
-    @Select("select * from t_dept where name like concat('%',#{name},'%') and status=#{status}")
+//    @Select("select * from t_dept where name like concat('%',#{name},'%') and status=#{status}")
     List<Dept> page(String name, Integer status);
 }
