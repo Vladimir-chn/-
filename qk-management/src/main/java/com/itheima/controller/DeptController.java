@@ -69,7 +69,6 @@ public class DeptController {
         System.out.println("status = "+status);
         System.out.println("page = "+page);
         System.out.println("pageSize = "+pageSize);
-
         // 调用Service
         // 返回?
         PageResult<Dept> pageResult=deptService.findByDTO(name,status,page,pageSize);

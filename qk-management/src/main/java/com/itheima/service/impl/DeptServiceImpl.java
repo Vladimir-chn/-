@@ -61,11 +61,15 @@ public class DeptServiceImpl implements DeptService {
     @Override
     public PageResult<Dept> findByDTO(String name, Integer status, Integer page, Integer pageSize) {
         // total = 统计总共有多少个符合条件的数据
+        long total=deptMapper.selectCount(name,status);
         // rows = 分页查询,获取当前page页的数据
+        Integer offSet = (page - 1) * pageSize;
+        List<Dept> rows=deptMapper.findByPage(name,status,offSet,pageSize);
         // 将上面两个数据封装成PageResult 对象
+        PageResult<Dept> pageResult=new PageResult<>();
+        pageResult.setTotal(total);
+        pageResult.setRows(rows);
         // 返回PageResult对象
-
-
-        return null;
+        return pageResult;
     }
 }

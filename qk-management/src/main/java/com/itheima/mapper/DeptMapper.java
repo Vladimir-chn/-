@@ -32,4 +32,12 @@ public interface DeptMapper {
 //    查询所有可用的部门
     @Select("select * from t_dept where status=1")
     List<Dept> findAll();
+
+    // 统计符合条件的部门的个数
+    @Select("select count(*) from t_dept where name like concat('%',#{name},'%') and status=#{status}")
+    long selectCount(String name, Integer status);
+
+    // 分页查询,获取第page页的pageSize个数据
+    @Select("select * from t_dept where name like concat('%',#{name},'%') and status=#{status} limit #{offset},#{pageSize}")
+    List<Dept> findByPage(String name, Integer status, Integer offset, Integer pageSize);
 }
