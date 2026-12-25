@@ -7,7 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 
-
+// 注解	        所属层	作用
+// @Controller	控制层	接收前端请求
+// @Service	    业务层	处理业务逻辑
+// @Repository	持久层	数据访问层组件
+// @Component	通用组件	注册普通组件
 @Service
 public class DeptServiceImpl implements DeptService {
 
@@ -29,5 +33,18 @@ public class DeptServiceImpl implements DeptService {
         dept.setUpdateTime(LocalDateTime.now());
         // 第二步：调用 Mapper，真正修改数据库
         deptMapper.updateDept(dept);
+    }
+
+    @Override
+    public void deleteDept(Integer id) {
+        // 直接调用Mapper的删除
+        deptMapper.deleteDept(id);
+    }
+
+    @Override
+    public Dept findById(Integer id) {
+        // 直接调用Mapper查询
+        Dept dept=deptMapper.findById(id);
+        return dept;
     }
 }

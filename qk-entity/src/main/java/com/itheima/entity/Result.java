@@ -43,4 +43,11 @@ public class Result {
         result.setMsg("success");
         return result;
     }
+    public static Result success(Object data){
+        Result result=new Result();
+        result.setCode(1);
+        result.setMsg("success");
+        result.setData(data);
+        return result;
+    }
 }

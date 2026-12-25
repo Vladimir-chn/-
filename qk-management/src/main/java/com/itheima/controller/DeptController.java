@@ -5,14 +5,18 @@ import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-
 @RestController
+
 public class DeptController {
+// Controller 中的 deptService，实际注入的是什么？
+// 不是 DeptService 接口本身 而是 DeptServiceImpl 实现类对象
+//接口不能直接实例化，Spring 将实现类 DeptServiceImpl 的 Bean 注入进来。
     @Autowired
     private DeptService deptService;
 
+    // 这里不适合使用RequestMapping,它是一个通用的http请求方式
+    // 如果要用等价于 @RequestMapping(value = "/depts", method = RequestMethod.POST)
     @PostMapping("/depts")
-    // 这里不嫩使用RequestMapping
     public Result addDept(@RequestBody Dept dept){
         // @RequestBody将请求体中的JS0N数据转换为Java对象
         System.out.println("接收到了前端的请求,添加部门");
@@ -27,5 +31,22 @@ public class DeptController {
         System.out.println("接收到了前端的请求,修改部门"+dept);
         deptService.updateDept(dept);
         return Result.success();
+    }
+
+    // @PathVariable 代表从路径中获取请求数据(必须的)
+    @DeleteMapping("/depts/{id}")
+    public Result deleteDept(@PathVariable Integer id){
+        System.out.println("接收到了前端的请求,删除部门"+id);
+        // 调用service
+        deptService.deleteDept(id);
+        return Result.success();
+    }
+
+
+    @GetMapping("/depts/{id}")
+    public Result findById(@PathVariable Integer id){
+        System.out.println("接收到了前端的请求,查询部门"+id);
+        Dept dept=deptService.findById(id);
+        return Result.success(dept);
     }
 }

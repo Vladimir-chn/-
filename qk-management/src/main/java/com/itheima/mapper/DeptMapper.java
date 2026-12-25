@@ -1,9 +1,16 @@
 package com.itheima.mapper;
 
 import com.itheima.entity.Dept;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
+
+// 为什么 mapper文件要用接口
+// 因为MyBatis 会通过动态代理，自动帮你实现 Mapper 接口中的方法，所以我们不需要自己写实现类。
+// 我写的其实是 数据库操作的声明，也就是告诉 MyBatis：我要执行什么 SQL，以及执行后返回什么数据。
+
+// Mapper 接口不是数据库自己执行操作。
+// deptMapper.insertDept(dept);
+// 实际是 MyBatis 生成的动态代理对象接收调用，然后解析 SQL、绑定参数，
+// 通过 JDBC 与 MySQL 通信，最终由 MySQL 执行 SQL。
 
 @Mapper
 public interface DeptMapper {
@@ -13,4 +20,10 @@ public interface DeptMapper {
 
     @Update("update t_dept set name=#{name},status=#{status},update_time=#{updateTime} WHERE id=#{id}")
     void updateDept(Dept dept);
+
+    @Delete("delete from t_dept where id =#{id}")
+    void deleteDept(Integer id);
+
+    @Select("select * from t_dept where id=#{id}")
+    Dept findById(Integer id);
 }
