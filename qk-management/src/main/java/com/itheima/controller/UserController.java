@@ -21,11 +21,11 @@ public class UserController {
 
     // 根据条件分页查询
     @GetMapping("/users")
-    public Result findByDTO(UserDTO userDTO){
-        log.info("userDTO:{}",userDTO);
+    public Result findByDTO(UserDTO userVO){
+        log.info("userDTO:{}",userVO);
         // 调用Service查询
         // TODO 返回的数据有bug,稍后再修改
-        PageResult<User> pageResult=userService.findByDTO(userDTO);
+        PageResult<User> pageResult=userService.findByDTO(userVO);
 
 
         return Result.success(pageResult);

@@ -8,5 +8,5 @@ import java.util.List;
 
 @Mapper
 public interface UserMapper {
-    List<User> findByDTO(UserDTO userDTO);
+    List<User> findByDTO(UserDTO userVO);
 }

@@ -5,23 +5,24 @@
 <mapper namespace="com.itheima.mapper.UserMapper">
 
 
-    <select id="findByDTO" resultType="com.itheima.entity.User">
-        SELECT *
-        FROM user
+    <select id="findByDTO" resultType="com.itheima.vo.UserVO">
+        select user.*, t_dept.name as deptName, role.name as roleName from user
+        left join t_dept on user.dept_id = t_dept.id
+        left join role on user.role_id = role.id
         <where>
             <if test="name!=null and name!=''">
-                and name like CONCAT('%',#{name},'%')
+                and user.name like CONCAT('%',#{name},'%')
             </if>
             <if test="phone!=null and phone!=''">
-                and phone like CONCAT('%',#{phone},'%')
+                and user.phone like CONCAT('%',#{phone},'%')
             </if>
             <if test="status!=null">
-                and status = #{status}
+                and user.status = #{status}
             </if>
             <if test="deptId!=null">
-                and dept_id = #{deptId}
+                and user.dept_id = #{deptId}
             </if>
         </where>
-        ORDER BY update_time DESC
+        ORDER BY user.update_time DESC
     </select>
 </mapper>
