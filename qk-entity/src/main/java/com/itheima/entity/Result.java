@@ -50,4 +50,13 @@ public class Result {
         result.setData(data);
         return result;
     }
+
+// 返回异常结束
+    public static Result error(String msg){
+        Result result=new Result();
+        result.setCode(0);
+        result.setMsg(msg);
+        return result;
+    }
+
 }
